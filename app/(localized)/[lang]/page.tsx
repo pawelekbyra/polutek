@@ -1,7 +1,7 @@
 import React from 'react';
 import Script from 'next/script';
 import Link from 'next/link';
-import { InvestigativeArticle } from '@/app/components/InvestigativeArticle';
+import { SrodaSlaskaArticle } from '@/app/components/SrodaSlaskaArticle';
 import { getDictionary } from './dictionaries';
 import { Metadata } from 'next';
 import { locales, Locale } from '@/app/i18n-config';
@@ -121,7 +121,7 @@ export default async function Page({ params: { lang } }: { params: { lang: Local
           </div>
 
           {/* Main Article Content */}
-          <InvestigativeArticle lang={lang as any} />
+          <SrodaSlaskaArticle t={t} />
 
         </div>
       </main>
