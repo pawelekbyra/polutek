@@ -1,7 +1,7 @@
 import React from 'react';
 import Script from 'next/script';
 import Link from 'next/link';
-import { SrodaSlaskaArticle } from '@/app/components/SrodaSlaskaArticle';
+import { InvestigativeArticle } from '@/app/components/InvestigativeArticle';
 import { getDictionary } from './dictionaries';
 import { Metadata } from 'next';
 import { locales, Locale } from '@/app/i18n-config';
@@ -81,7 +81,7 @@ export default async function Page({ params: { lang } }: { params: { lang: Local
                 <Link
                   key={l}
                   href={`/${l}/`}
-                  className={`btn btn-xs btn-outline border-2 border-black rounded-none shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-primary/20 hover:text-black transition-colors ${lang === l ? 'bg-primary' : 'bg-base-100'}`}
+                  className={`px-2 py-1 border border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-colors ${lang === l ? 'bg-[#e8d154]' : 'bg-white hover:bg-gray-100'}`}
                 >
                   {l.toUpperCase()}
                 </Link>
@@ -90,7 +90,7 @@ export default async function Page({ params: { lang } }: { params: { lang: Local
 
             {/* Top Badge Structure */}
             <div className="flex flex-col items-center mb-4">
-              <div className="badge border-[2px] border-black px-2 md:px-5 py-3 h-auto bg-base-100 mb-3 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] rounded-none">
+              <div className="border-[2px] border-black px-2 md:px-5 py-1.5 bg-white mb-3 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
                 <span className="text-[10px] md:text-sm font-black uppercase tracking-[0.2em] md:tracking-[0.3em] leading-none block text-center">
                   {t.header.investigation}
                 </span>
@@ -121,7 +121,7 @@ export default async function Page({ params: { lang } }: { params: { lang: Local
           </div>
 
           {/* Main Article Content */}
-          <SrodaSlaskaArticle t={t} />
+          <InvestigativeArticle lang={lang} />
 
         </div>
       </main>
