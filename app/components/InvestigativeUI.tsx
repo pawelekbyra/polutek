@@ -38,10 +38,12 @@ export const LegalNote = ({ term, children }: { term: string, children: React.Re
   </div>
 );
 
+const FORMAT_REGEX = /(\*\*.*?\*\*|==.*?==|!!.*?!!|__.*?__|\+\+.*?\+\+|~~.*?~~|\n)/g;
+
 export const FormattedText = ({ text }: { text: string }) => {
   if (!text) return null;
   // Match **bold**, ==yellow highlight==, !!red highlight!!, __underline__, ++black underline++, ~~red underline~~, and newlines
-  const parts = text.split(/(\*\*.*?\*\*|==.*?==|!!.*?!!|__.*?__|\+\+.*?\+\+|~~.*?~~|\n)/g);
+  const parts = text.split(FORMAT_REGEX);
   return (
     <>
       {parts.map((part, i) => {
