@@ -1,5 +1,5 @@
 import 'server-only'
-
+import { cache } from 'react';
 import { Locale } from '@/app/i18n-config';
 
 const dictionaries: Record<Locale, () => Promise<any>> = {
@@ -11,6 +11,11 @@ const dictionaries: Record<Locale, () => Promise<any>> = {
   cs: () => import('../../../dictionaries/cs.json').then((module) => module.default),
 }
 
-export const getDictionary = async (locale: Locale) => {
-  return dictionaries[locale]()
-}
+const dictionaryCache = new Map<Locale, Promise<any>>();
+
+export const getDictionary = cache(async (locale: Locale) => {
+  if (!dictionaryCache.has(locale)) {
+    dictionaryCache.set(locale, dictionaries[locale]());
+  }
+  return dictionaryCache.get(locale)!;
+});
